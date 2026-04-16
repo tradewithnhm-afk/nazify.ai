@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI App</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <!-- FAVICON FIX -->
+    <link rel="stylesheet" href="/static/css/style.css">
+<script src="/static/js/chat.js" defer></script>
+<link rel="icon" href="/static/favicon.ico">
+
+</head>
+
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+
+    <!-- MENU ICON -->
+    <span class="icon-btn" id="menuBtn" onclick="toggleSidebar()">
+        <svg viewBox="0 0 24 24" fill="none">
+            <path d="M4 6h16M4 12h16M4 18h16"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"/>
+        </svg>
+    </span>
+
+    <!-- PROFILE ICON -->
+    <div class="profile" onclick="toggleProfileMenu()">
+        <svg viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="8" r="4"
+                    stroke="white"
+                    stroke-width="2"/>
+            <path d="M4 20c2-4 14-4 16 0"
+                  stroke="white"
+                  stroke-width="2"
+                  stroke-linecap="round"/>
+        </svg>
+    </div>
+
+</div>
+
+   <!-- PROFILE MENU -->
+<div id="profileMenu" class="profileMenu">
+
+    <div class="menu-item" onclick="openProfile()">
+        <svg viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/>
+            <path d="M4 20c2-4 14-4 16 0" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        <span>Profile</span>
+    </div>
+
+    <div class="menu-item" onclick="addAccount()">
+        <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 5v14M5 12h14"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"/>
+        </svg>
+        <span>Add Account</span>
+    </div>
+
+    <div class="menu-item" onclick="openPersonalization()">
+        <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 2l3 7h7l-5.5 4 2 7-6.5-4.5L5.5 20l2-7L2 9h7z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linejoin="round"/>
+        </svg>
+        <span>Personalization</span>
+    </div>
+
+    <div class="menu-item" onclick="openSubscription()">
+        <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 2l4 6-4 14L8 8l4-6z"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linejoin="round"/>
+            <path d="M4 8h16"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"/>
+        </svg>
+        <span>Subscription</span>
+    </div>
+
+</div>
+
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+
+    <div class="closeBtn" onclick="closeSidebar()">✖</div>
+
+    <div class="btnContainer"></div>
+
+    <!-- NEW CHAT -->
+    <button class="sidebar-btn" onclick="startNewChat()">
+
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/>
+        <path d="M9 10h6M9 13h4"/>
+    </svg>
+
+    <span>New Chat</span>
+
+</button>
+
+    <!-- SEARCH -->
+    <button class="sidebar-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+            <circle cx="11" cy="11" r="7"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <span>Search chats</span>
+    </button>
+
+    <!-- IMAGES -->
+    <button class="sidebar-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <path d="M21 15l-5-5L5 21"/>
+        </svg>
+        <span>Images</span>
+    </button>
+
+    <!-- PROJECTS -->
+    <button class="sidebar-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+            <path d="M3 7h5l2 3h11v9a2 2 0 0 1-2 2H3z"/>
+        </svg>
+        <span>Projects</span>
+    </button>
+
+    <!-- PHOTO → VIDEO -->
+    <button class="sidebar-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+            <polygon points="23 7 16 12 23 17 23 7"/>
+            <rect x="1" y="5" width="15" height="14" rx="2"/>
+        </svg>
+        <span>Photo → Video</span>
+    </button>
+
+    <!-- PROMPT → VIDEO -->
+    <button class="sidebar-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+            <polygon points="5 3 19 12 5 21 5 3"/>
+        </svg>
+        <span>Prompt → Video</span>
+    </button>
+
+    <hr>
+
+    <div class="historyHeader" onclick="toggleHistory()">
+    <span>Recents</span>
+    <span id="historyArrow">▾</span>
+</div>
+
+<div id="chatHistoryWrapper">
+
+    <!-- ❌ ye hata diya -->
+    <!-- <div class="historyTitle">recents</div> -->
+
+    <div id="chatList"></div>
+
+</div>
+
+    <div class="bottom">
+        <button class="sidebar-btn" onclick="toggleSettingsMenu()">Settings</button>
+
+        <div id="settingsMenu" class="settingsMenu">
+            <div onclick="toggleTheme()">Dark Mode</div>
+            <div onclick="alert('Help coming soon')">Help</div>
+            <div onclick="logout()">Logout</div>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- MAIN -->
+<div class="main">
+
+    <div id="chatBox"></div>
+
+<!-- ================= PAGES START ================= -->
+
+<div id="profilePage" class="page hidden">
+    <h2>Profile</h2>
+
+    <div class="profileCard">
+        <img id="profileDP" src="" />
+        <h3 id="profileName">Name</h3>
+        <p id="profileUsername">@username</p>
+    </div>
+
+    <button onclick="closePages()">Close</button>
+</div>
+
+<div id="accountPage" class="page hidden">
+
+    <h2>Add Account</h2>
+
+    <input id="accEmail" placeholder="Email or Username">
+    <input id="accPassword" placeholder="Password">
+
+    <div class="auth-options">
+        <button onclick="googleLogin()">Google</button>
+        <button onclick="appleLogin()">Apple ID</button>
+        <button onclick="facebookLogin()">Facebook</button>
+
+    </div>
+
+
+    <div id="accountList"></div>
+
+    <button onclick="closePages()">Close</button>
+</div>
+
+<div id="personalPage" class="page hidden">
+
+    <h2>Personalization</h2>
+
+    <div>
+        <p>Profile Picture</p>
+        <button onclick="chooseDP()">Choose from Gallery</button>
+        <button onclick="suggestDP()">Suggested DP</button>
+        <div id="dpSuggest"></div>
+    </div>
+
+    <input id="newUsername" placeholder="Username">
+    <input id="newName" placeholder="Name">
+
+    <button onclick="saveProfile()">Save</button>
+
+    <button onclick="closePages()">Close</button>
+</div>
+
+<!-- ================= PAGES END ================= -->
+
+</body>
+
+    
+    <!-- INPUT -->
+<div id="preview"></div>
+
+<div class="inputBox">
+
+    <div class="inputWrapper">
+
+        <input type="file" id="fileInput" hidden>
+
+
+    <!-- PLUS ICON -->
+    <span class="plusIcon" onclick="openFile()">
+        <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 5V19M5 12H19"
+                  stroke="white"
+                  stroke-width="2"
+                  stroke-linecap="round"/>
+        </svg>
+    </span>
+
+                      <!-- VOICE RECORDING UI -->
+<div id="voiceIndicator" class="voice-hidden">
+    🎤 Recording...
+</div>
+
+    <!-- INPUT -->
+    <input id="msg" placeholder="Ask anything...">
+
+    <!-- SEND BUTTON -->
+<button class="sendBtn" onclick="sendMessage()">
+    
+    <svg viewBox="0 0 24 24" fill="none">
+        <path d="M12 5L12 19"
+              stroke="white"
+              stroke-width="2"
+              stroke-linecap="round"/>
+        <path d="M6 11L12 5L18 11"
+              stroke="white"
+              stroke-width="2"
+              stroke-linejoin="round"/>
+    </svg>
+
+</button>
+
+    <button class="micBtn" id="micBtn" onclick="startVoice()">
+    <svg viewBox="0 0 24 24" fill="none">
+        <path d="M12 14C13.66 14 15 12.66 15 11V6C15 4.34 13.66 3 12 3C10.34 3 9 4.34 9 6V11C9 12.66 10.34 14 12 14Z"
+              stroke="white"
+              stroke-width="2"/>
+        <path d="M19 11C19 15.42 15.42 19 11 19C6.58 19 3 15.42 3 11"
+              stroke="white"
+              stroke-width="2"/>
+        <path d="M12 19V21"
+              stroke="white"
+              stroke-width="2"/>
+    </svg>
+</button>
+
+</div>
+
+        <div class="disclaimer">
+       NazifyAI can make mistakes. Check important info. See Cookie Preferences.
+</div>
+
+</div>
+
+</div>
+
+<script src="/static/js/chat.js" defer></script>
+</body>
+</html>
